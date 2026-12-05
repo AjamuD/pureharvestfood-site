@@ -1,44 +1,38 @@
-Pure Harvest website — Git-based deployment
+Pure Harvest deployment — verified 5 December 2026
 
-Production domain: https://www.pureharvestfood.com
+Live website: https://www.pureharvestfood.com
 Repository: https://github.com/AjamuD/pureharvestfood-site
-Recorded Cloudflare Pages project: pureharvestfood-site
+The live www DNS record points to ajamud.github.io (GitHub Pages).
+DNS is managed at GoDaddy. Do not change DNS just to publish site updates.
 
-Local workflow (Node 20 or later):
-  npm ci
-  npm test
-  npm run build
-  node scripts/preview.cjs
-Preview: http://127.0.0.1:43917
-Append ?audit=1 for a local axe accessibility report (not in production).
+Production publishing:
+- The GitHub Actions workflow .github/workflows/publish.yml tests and builds main,
+  uploads only dist, and deploys to the github-pages environment.
+- GitHub Pages must use the workflow build type, keeping the existing custom
+  domain www.pureharvestfood.com and HTTPS enforcement.
+- Review feature branches before merging; monitor the production workflow and
+  verify the live contact page, shop and incorporation download after release.
 
-Deployment:
-1. Review the Git diff and WEBSITE_AUDIT.md; commit to a feature branch.
-2. Confirm the connected repository and production branch in Cloudflare Pages.
-3. Set build command npm run build and output directory dist.
-4. Review a preview deployment before merging to the production branch.
-5. Check HTTPS, www redirects, sitemap, navigation, enquiries, keyboard/mobile
-   behavior and certificate download after deployment.
-Do not delete or replace repository contents through ZIP upload.
+Cloudflare mirror:
+- Account: Pureharvest2022@gmail.com's Account
+- Account ID: 347584dbf59242ddd572876e932253e0
+- Pages project: pureharvestfood-site, connected to this repository, main branch.
+- Build command: npm run build; output directory: dist.
+- No custom domain is attached. The mirror uses pureharvestfood-site.pages.dev.
+- Cloudflare _headers and the retired /api/lead function apply only on Cloudflare;
+  GitHub Pages is static and does not run functions or use _headers.
 
-The build stages only public files. Project notes, tests, source scripts, preserved
-image originals and dependencies are excluded. The incorporation image remains
-public and is hash-checked by npm test.
+Local workflow (Node 20 or later): npm ci, npm test, npm run build.
+Start preview with node scripts/preview.cjs at http://127.0.0.1:43917.
+Append ?audit=1 for the local accessibility report; audit tooling is not deployed.
 
-Forms prepare WhatsApp messages locally; they do not send email. The retired
-/api/lead endpoint returns 410 Gone. Resend and Turnstile secrets are not needed
-by this workflow. Existing account secrets have not been changed.
+Forms prepare WhatsApp messages locally and require visitors to send them.
+No Resend or Turnstile credentials are needed. No credentials were changed.
+The inventory feed covers five spice products; missing or stale responses fall
+back to asking about availability. Business records still need owner verification.
 
-The public Google Apps Script inventory feed covers five mapped spice products.
-Missing, invalid or stale data falls back to asking about availability. A recent
-response does not establish that business stock records themselves are current.
-
-Uploaded image originals are in assets/images/originals, optimized display copies
-in assets/images/local; manifest.json records sources and hashes. Product photos
-await the owner's replacements. Remaining external product/lifestyle photos need
-separate review. Never generate replacement product packaging.
-
-Metadata uses www.pureharvestfood.com. Update sitemap.xml when routes change.
-Only add prices, offers, reviews or certifications to schema after verification.
-The one-off migration scripts record this change; do not rerun them over later
-editorial changes. npm run build does not run those migration scripts.
+The build excludes project notes, tests, scripts, dependencies and original image
+archives. The original incorporation certificate remains public and hash-checked.
+Uploaded image originals are in assets/images/originals; optimized display copies
+are in assets/images/local. Product photos stay until the owner's replacements.
+Do not rerun one-off migration scripts over later editorial changes.
