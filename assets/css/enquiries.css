@@ -1,0 +1,14 @@
+.enquiry-form {display:grid;gap:1.25rem;max-width:48rem;margin:1.5rem auto;padding:1.5rem;background:#fff;border:1px solid #ddd4c8;border-radius:1rem;color:#282621}
+.enquiry-form label {display:block;font-weight:600;margin-bottom:.4rem}
+.enquiry-form input:not([type=checkbox]),.enquiry-form select,.enquiry-form textarea {display:block;width:100%;padding:.75rem;border:1px solid #82796f;border-radius:.4rem;background:#fff;color:#282621;font:inherit}
+.enquiry-form input[type=checkbox] {appearance:auto;width:1.1rem;height:1.1rem;margin-right:.5rem}
+.enquiry-form button,.enquiry-link {display:inline-block;background:#7a3f1d;color:#fff;padding:.85rem 1.25rem;border-radius:.4rem;text-decoration:none;font-weight:600;cursor:pointer}
+.enquiry-form .consent {font-weight:400}.enquiry-form a:not(.enquiry-link) {text-decoration:underline;color:#7a3f1d}
+.enquiry-form p {line-height:1.6}.enquiry-form [hidden] {display:none}
+:focus-visible {outline:3px solid #556b2f;outline-offset:3px}
+.document-page {font:1rem/1.7 system-ui,sans-serif;color:#282621;background:#fbf7f0;margin:0}
+.document-page header,.document-page main,.document-page footer {max-width:64rem;margin:auto;padding:1.5rem}
+.document-page nav {display:flex;gap:1.25rem;flex-wrap:wrap}.document-page a {color:#7a3f1d;text-decoration:underline}
+.document-page .enquiry-link {color:#fff}.document-page h1 {font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2}
+.document-page section {background:white;padding:1.5rem;border-radius:.8rem;margin:1.5rem 0}
+.document-page img {max-width:100%;height:auto}.document-page footer {border-top:1px solid #ddd4c8}
