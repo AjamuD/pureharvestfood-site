@@ -1,0 +1,6 @@
+node_modules/
+.asset-cache/
+.asset-cache-*
+dist/
+PURE_HARVEST_WEBSITE_REFERENCE.md
+WEBSITE_AUDIT.md

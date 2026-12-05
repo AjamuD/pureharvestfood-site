@@ -1,68 +1,33 @@
 (function () {
-  "use strict";
-
-  var phone = "18683618990";
-  var actionPattern = /add to cart|proceed to checkout|^checkout$|order on whatsapp/i;
-
-  function cleanText(value) {
-    return (value || "").replace(/\s+/g, " ").trim();
+  'use strict';
+  function text(node) { return node ? node.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function details(action) {
+    var modal = action.id === 'add-to-cart-btn' ? document.getElementById('product-modal') : null;
+    var primary = action.id === 'add-to-cart' || action.id === 'sticky-add-to-cart';
+    var scope = modal || (primary ? document : action.closest('.product-card, article, [class*="card"], .bg-white'));
+    var heading = modal ? document.getElementById('modal-product-name') : primary ? document.getElementById('product-title') || document.querySelector('h1') : scope && scope.querySelector('h2,h3,h4');
+    var quantity = scope && scope.querySelector('input[type="number"]');
+    var radio = scope && scope.querySelector('input[type="radio"]:checked');
+    var size = modal ? (document.getElementById('modal-order-size') || {}).value || '' : radio ? radio.value : text(scope && scope.querySelector('.size-option.active, .size-option.bg-primary'));
+    if (!size && scope && scope.querySelector('select')) size = scope.querySelector('select').value;
+    var flavor = primary ? text(document.querySelector('.flavor-option.border-primary span')) : '';
+    return {name:text(heading), quantity:quantity, size:size, flavor:flavor};
   }
-
-  function productName(action) {
-    var container = action.closest("article, .cart-item, [class*='card'], .bg-white");
-    var heading = container && container.querySelector("h1, h2, h3, h4");
-    return heading ? cleanText(heading.textContent) : "";
-  }
-
-  function cartSummary() {
-    var items = Array.prototype.slice.call(document.querySelectorAll(".cart-item"));
-    var names = items.map(function (item) {
-      var heading = item.querySelector("h2, h3, h4");
-      var quantity = item.querySelector("input[type='number']");
-      if (!heading) return "";
-      return "- " + cleanText(heading.textContent) + (quantity ? " (quantity " + quantity.value + ")" : "");
-    }).filter(Boolean);
-    return names.length ? "\n\nItems shown in my cart:\n" + names.join("\n") : "";
-  }
-
-  function messageFor(action) {
-    var name = productName(action);
-    var message = "Hello Pure Harvest, I would like to place an order";
-    if (name) message += " for " + name;
-    message += ". Please confirm the current price and availability.";
-    if (action.id === "checkout-btn") message += cartSummary();
-    return message;
-  }
-
-  function whatsappUrl(action) {
-    return "https://wa.me/" + phone + "?text=" + encodeURIComponent(messageFor(action));
-  }
-
-  function prepareActions() {
-    document.querySelectorAll("button, a").forEach(function (action) {
-      if (!actionPattern.test(cleanText(action.textContent))) return;
-      action.setAttribute("data-whatsapp-order", "true");
-      action.setAttribute("aria-label", "Order on WhatsApp");
-      action.innerHTML = '<i class="ri-whatsapp-line mr-2"></i> Order on WhatsApp';
-      if (action.tagName === "A") {
-        action.href = whatsappUrl(action);
-        action.target = "_blank";
-        action.rel = "noopener noreferrer";
-      }
-    });
-  }
-
-  document.addEventListener("click", function (event) {
-    var action = event.target.closest("[data-whatsapp-order='true']");
+  document.addEventListener('click', function (event) {
+    var action = event.target.closest('[data-whatsapp-order]');
     if (!action) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    window.open(whatsappUrl(action), "_blank", "noopener,noreferrer");
+    var item = details(action);
+    if (item.quantity && (!item.quantity.reportValidity() || !Number.isInteger(Number(item.quantity.value)) || Number(item.quantity.value) < 1)) {
+      item.quantity.focus();
+      return;
+    }
+    var lines = ['Hello Pure Harvest, I would like to enquire about ' + (item.name || 'your products') + '.'];
+    if (item.size) lines.push('Size: ' + item.size);
+    if (item.flavor) lines.push('Flavour: ' + item.flavor);
+    lines.push('Quantity: ' + (item.quantity ? item.quantity.value : '1'));
+    lines.push('Please confirm the current price, availability, payment and delivery options.');
+    window.open('https://wa.me/18683618990?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
   }, true);
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", prepareActions);
-  } else {
-    prepareActions();
-  }
 }());
